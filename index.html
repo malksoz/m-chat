@@ -4,25 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- عنوان الصفحة المحسّن لمحركات البحث والذكاء الاصطناعي -->
   <title>علوش العزيزي | الموقع الرسمي لتطبيق M-Chat للدردشة والتواصل</title>
   <link rel="icon" type="image/jpeg" href="IMG-20261130-WA0004.jpg">
   
-  <!-- وسوم السيو (SEO) -->
   <meta name="description" content="الموقع الرسمي للمبرمج علوش العزيزي وتطبيق M-Chat للدردشة والتواصل الاجتماعي، برمجة علوش العزيزي وتطوير عبود متواضع.">
   <meta name="keywords" content="علوش العزيزي, موقع علوش العزيزي, تطبيق علوش العزيزي, M-Chat, تطبيق M-Chat, عبود متواضع, توثيق حساب M-Chat">
   <meta name="author" content="علوش العزيزي">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://github.io">
 
-  <!-- بيانات المشاركة الاجتماعية (Open Graph) -->
   <meta property="og:title" content="علوش العزيزي | الموقع الرسمي لتطبيق M-Chat">
   <meta property="og:description" content="الموقع الرسمي لتطبيق M-Chat للدردشة والتواصل الاجتماعي. برمجة علوش العزيزي، وتطوير عبود متواضع.">
   <meta property="og:image" content="https://github.ioIMG-20261130-WA0004.jpg">
   <meta property="og:url" content="https://github.io">
   <meta property="og:type" content="website">
 
-  <!-- بيانات منظمة (Schema.org) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -147,7 +143,6 @@
       margin-bottom: 14px;
     }
 
-    /* تصميم لوحة التوثيق والدردشة */
     .verify-box {
       background: rgba(15, 23, 42, 0.75);
       border: 1px solid rgba(129, 140, 248, 0.35);
@@ -176,7 +171,6 @@
       font-size: 0.95rem;
       margin-bottom: 14px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .verify-box input:focus,
@@ -191,7 +185,7 @@
 
     .submit-btn {
       width: 100%;
-      background: linear-gradient(135deg, #6366f1, #9333ea);
+      background: linear-gradient(135deg, #25d366, #128c7e);
       color: #ffffff;
       border: none;
       border-radius: 12px;
@@ -199,13 +193,7 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
     }
 
     .team-grid {
@@ -278,17 +266,16 @@
       </p>
     </section>
 
-    <!-- لوحة توثيق الحساب والدردشة -->
     <h2 class="section-title">✔ لوحة توثيق حسابك في M-Chat</h2>
     <section class="verify-box">
       <label for="userName">اسمك أو اسم حسابك في التطبيق:</label>
-      <input type="text" id="userName" placeholder="مثال: أحمد علي أو @ahmed" required>
+      <input type="text" id="userName" placeholder="مثال: أحمد علي أو @ahmed">
 
       <label for="userMsg">رسالتك أو تفاصيل طلب التوثيق:</label>
-      <textarea id="userMsg" placeholder="اكتب رسالتك هنا لطلب توثيق الحساب أو التواصل مع الإدارة..." required></textarea>
+      <textarea id="userMsg" placeholder="اكتب رسالتك هنا لطلب توثيق الحساب أو التواصل مع الإدارة..."></textarea>
 
       <button type="button" class="submit-btn" onclick="sendVerification()">
-        إرسال الطلب إلى الإدارة 💬
+        إرسال الطلب عبر واتساب 💬
       </button>
     </section>
 
@@ -315,19 +302,18 @@
 
   <script>
     function sendVerification() {
-      const name = document.getElementById('userName').value.trim();
-      const message = document.getElementById('userMsg').value.trim();
+      var name = document.getElementById('userName').value.trim();
+      var message = document.getElementById('userMsg').value.trim();
 
-      if (!name || !message) {
+      if (name === "" || message === "") {
         alert('يرجى إدخال اسمك ورسالتك أولاً قبل الإرسال.');
         return;
       }
 
-      const adminPhone = "963987762204";
-      const fullText = `مرحباً إدارة تطبيق M-Chat 👋\n\n*طلب توثيق حساب / رسالة جديدة:*\n• *الاسم:* ${name}\n• *الرسالة:* ${message}`;
-      const whatsappUrl = `https://wa.me{adminPhone}?text=${encodeURIComponent(fullText)}`;
+      var fullText = "مرحباً إدارة تطبيق M-Chat 👋\n\n*طلب توثيق حساب / رسالة جديدة:*\n• *الاسم:* " + name + "\n• *الرسالة:* " + message;
+      var whatsappUrl = "https://whatsapp.com" + encodeURIComponent(fullText);
 
-      window.open(whatsappUrl, '_blank');
+      window.location.href = whatsappUrl;
     }
   </script>
 
