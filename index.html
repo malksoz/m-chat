@@ -61,6 +61,7 @@ textarea{min-height:90px;resize:vertical}
 footer{text-align:center;color:var(--mu);font-size:.8rem;padding:6px 0 20px}
 .lock{text-align:center}.lock .ic{width:70px;height:70px;margin:0 auto 10px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--p2));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 25px rgba(139,92,246,.5)}
 .lock .ic svg{width:34px;height:34px}
+.fixed{display:flex;align-items:center;gap:12px;background:rgba(15,23,42,.85);border:1px solid rgba(56,151,240,.5);border-radius:14px;padding:10px 13px}.fixed b{display:block;font-size:.95rem}.fixed small{color:var(--mu);font-size:.75rem}
 </style>
 </head>
 <body>
@@ -68,9 +69,9 @@ footer{text-align:center;color:var(--mu);font-size:.8rem;padding:6px 0 20px}
 <svg width="0" height="0" style="position:absolute">
 <defs>
 <!-- الإشارة الزرقاء للتوثيق -->
-<symbol id="i-badge" viewBox="0 0 22 22">
-  <path fill="#1d9bf0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/>
-  <path fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6.8 11.2l3 3 5.6-6"/>
+<symbol id="i-badge" viewBox="0 0 24 24">
+  <path fill="#3897F0" d="M23.80,12.00 L23.69,12.46 L23.39,12.90 L22.96,13.30 L22.49,13.66 L22.07,14.00 L21.77,14.34 L21.64,14.72 L21.67,15.14 L21.84,15.63 L22.07,16.17 L22.27,16.73 L22.36,17.28 L22.29,17.76 L22.02,18.14 L21.59,18.41 L21.04,18.57 L20.45,18.66 L19.89,18.74 L19.42,18.85 L19.07,19.07 L18.85,19.42 L18.74,19.89 L18.66,20.45 L18.57,21.04 L18.41,21.59 L18.14,22.02 L17.76,22.29 L17.28,22.36 L16.73,22.27 L16.17,22.07 L15.63,21.84 L15.14,21.67 L14.72,21.64 L14.34,21.77 L14.00,22.07 L13.66,22.49 L13.30,22.96 L12.90,23.39 L12.46,23.69 L12.00,23.80 L11.54,23.69 L11.10,23.39 L10.70,22.96 L10.34,22.49 L10.00,22.07 L9.66,21.77 L9.28,21.64 L8.86,21.67 L8.37,21.84 L7.83,22.07 L7.27,22.27 L6.72,22.36 L6.24,22.29 L5.86,22.02 L5.59,21.59 L5.43,21.04 L5.34,20.45 L5.26,19.89 L5.15,19.42 L4.93,19.07 L4.58,18.85 L4.11,18.74 L3.55,18.66 L2.96,18.57 L2.41,18.41 L1.98,18.14 L1.71,17.76 L1.64,17.28 L1.73,16.73 L1.93,16.17 L2.16,15.63 L2.33,15.14 L2.36,14.72 L2.23,14.34 L1.93,14.00 L1.51,13.66 L1.04,13.30 L0.61,12.90 L0.31,12.46 L0.20,12.00 L0.31,11.54 L0.61,11.10 L1.04,10.70 L1.51,10.34 L1.93,10.00 L2.23,9.66 L2.36,9.28 L2.33,8.86 L2.16,8.37 L1.93,7.83 L1.73,7.27 L1.64,6.72 L1.71,6.24 L1.98,5.86 L2.41,5.59 L2.96,5.43 L3.55,5.34 L4.11,5.26 L4.58,5.15 L4.93,4.93 L5.15,4.58 L5.26,4.11 L5.34,3.55 L5.43,2.96 L5.59,2.41 L5.86,1.98 L6.24,1.71 L6.72,1.64 L7.27,1.73 L7.83,1.93 L8.37,2.16 L8.86,2.33 L9.28,2.36 L9.66,2.23 L10.00,1.93 L10.34,1.51 L10.70,1.04 L11.10,0.61 L11.54,0.31 L12.00,0.20 L12.46,0.31 L12.90,0.61 L13.30,1.04 L13.66,1.51 L14.00,1.93 L14.34,2.23 L14.72,2.36 L15.14,2.33 L15.63,2.16 L16.17,1.93 L16.73,1.73 L17.28,1.64 L17.76,1.71 L18.14,1.98 L18.41,2.41 L18.57,2.96 L18.66,3.55 L18.74,4.11 L18.85,4.58 L19.07,4.93 L19.42,5.15 L19.89,5.26 L20.45,5.34 L21.04,5.43 L21.59,5.59 L22.02,5.86 L22.29,6.24 L22.36,6.72 L22.27,7.27 L22.07,7.83 L21.84,8.37 L21.67,8.86 L21.64,9.28 L21.77,9.66 L22.07,10.00 L22.49,10.34 L22.96,10.70 L23.39,11.10 L23.69,11.54 Z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.3 12.6L10.5 15.6L16.8 8.6"/>
 </symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
@@ -149,7 +150,7 @@ footer{text-align:center;color:var(--mu);font-size:.8rem;padding:6px 0 20px}
 
       <div class="card">
         <h2><svg width="22" height="22" style="color:#fbbf24"><use href="#i-bolt"/></svg>شروط التوثيق التلقائي</h2>
-        <div class="toggle">وجود صورة شخصية<div class="sw on" id="rPhoto"></div></div>
+        <label>الإشارة المستخدمة</label><div class="fixed"><svg width="30" height="30"><use href="#i-badge"/></svg><div><b>📘 أزرق إنستغرام</b><small>verifyType = 18 (ثابت لكل التوثيقات)</small></div></div><div class="toggle">وجود صورة شخصية<div class="sw on" id="rPhoto"></div></div>
         <div class="toggle">وجود اسم معروض<div class="sw on" id="rName"></div></div>
         <div class="toggle">وجود إيميل<div class="sw" id="rMail"></div></div>
         <div class="toggle">استبعاد المحظورين / الوهميين<div class="sw on" id="rBan"></div></div>
@@ -159,6 +160,7 @@ footer{text-align:center;color:var(--mu);font-size:.8rem;padding:6px 0 20px}
         <div class="actions">
           <button class="btn b-blue" onclick="scan(true)"><svg><use href="#i-scan"/></svg>فحص وتوثيق الكل</button>
           <button class="btn b-main" onclick="load()"><svg><use href="#i-refresh"/></svg>تحديث</button>
+          <button class="btn b-dark" onclick="fixAll()"><svg><use href="#i-badge"/></svg>تحويل كل الموثّقين لأزرق إنستغرام</button>
         </div>
       </div>
 
@@ -181,7 +183,7 @@ footer{text-align:center;color:var(--mu);font-size:.8rem;padding:6px 0 20px}
 var ADMIN_PASS="0111333";  // كلمة سر الإدارة
 var FB_URL="https://ueiw-12d0e-default-rtdb.asia-southeast1.firebasedatabase.app";  // رابط Firebase
 var WA_NUMBER="963987762204";  // رقم الواتساب لاستقبال الطلبات
-var BADGE_COLOR="blue";  // لون الإشارة اللي ينكتب مع التوثيق
+var BADGE_TYPE=18;  // أزرق إنستغرام (ic_verified_t18 بالتطبيق)
 var users={}, timer=null;
 var $=function(i){return document.getElementById(i)};
 
@@ -251,9 +253,9 @@ function render(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function setV(id,v){
-  var c=cfg(),b={};b[c.f]=v;b.badge=v?BADGE_COLOR:null;   // badge:"blue" عند التوثيق، ويتحذف عند الإلغاء
+  var c=cfg(),b={};b[c.f]=v;b.verifyType=v?BADGE_TYPE:null;   // verifyType يقرأه التطبيق ويحدد شكل الإشارة
   return fetch(url(c,id),{method:'PATCH',body:JSON.stringify(b)}).then(function(r){
-    if(!r.ok)throw new Error('HTTP '+r.status);users[id][c.f]=v;if(v)users[id].badge=BADGE_COLOR;else delete users[id].badge;
+    if(!r.ok)throw new Error('HTTP '+r.status);users[id][c.f]=v;if(v)users[id].verifyType=BADGE_TYPE;else delete users[id].verifyType;
     log((v?'✔ تم توثيق ':'✖ تم إلغاء توثيق ')+(users[id].name||id));render();
   }).catch(function(e){log('❌ فشل التعديل: '+e.message);});
 }
@@ -261,6 +263,13 @@ function scan(manual){
   var list=Object.keys(users).filter(function(id){return users[id]&&typeof users[id]==='object'&&eligible(info(id,users[id]));});
   if(!list.length){if(manual)log('لا توجد حسابات مستوفية للشروط حالياً');return;}
   log('⚡ عُثر على '+list.length+' حساب مستوفٍ — جارٍ التوثيق...');
+  list.reduce(function(p,id){return p.then(function(){return setV(id,true);});},Promise.resolve());
+}
+function fixAll(){
+  var list=Object.keys(users).filter(function(id){var u=users[id];return u&&typeof u==='object'&&info(id,u).ver&&Number(u.verifyType)!==BADGE_TYPE;});
+  if(!list.length){log('كل الحسابات الموثّقة أصلاً بالشارة الزرقاء');return;}
+  if(!confirm('سيتم تحويل '+list.length+' حساب موثّق إلى شارة أزرق إنستغرام. متابعة؟'))return;
+  log('🔄 تحويل '+list.length+' حساب...');
   list.reduce(function(p,id){return p.then(function(){return setV(id,true);});},Promise.resolve());
 }
 function quickV(v){
